@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Open in Excel - local harness</title>
+    <style>
+        body { font-family: sans-serif; margin: 1.5rem; max-width: 60rem; }
+        label { display: block; margin-top: .6rem; font-weight: bold; }
+        textarea, input, select { width: 100%; box-sizing: border-box; font-family: monospace; }
+        li { margin-bottom: .6rem; word-break: break-all; }
+        pre { background: #f4f4f4; padding: .5rem; }
+    </style>
+</head>
+<body>
+    <h1>Open in Excel - local harness</h1>
+    <p>Runs the real extension code against a fake Azure DevOps host. Nothing is launched; the
+       <code>tfs://</code> URL the host would navigate to is captured below.</p>
+
+    <label for="action">Action</label>
+    <select id="action">
+        <option>openWorkItemsAction</option>
+        <option>openQueryAction</option>
+        <option>openQueryOnToolbarAction</option>
+    </select>
+
+    <label for="context">Action context (JSON)</label>
+    <textarea id="context" rows="5">{ "workItemIds": [1, 2, 3], "columns": ["System.Id", "System.Title"] }</textarea>
+
+    <label for="project">Project name (empty = no project context)</label>
+    <input id="project" value="My Project" />
+
+    <label for="collection">Collection URI</label>
+    <input id="collection" value="https://dev.azure.com/contoso/" />
+
+    <p><button id="invoke">Invoke</button></p>
+
+    <h2>Captured navigations</h2>
+    <ol id="navigations"></ol>
+    <h2>Alerts / errors</h2>
+    <pre id="messages"></pre>
+
+    <script src="/index.js"></script>
+    <script>
+        var h = window.__harness;
+        window.__invoke = function (actionId, context) {
+            return h.registered[actionId].execute(context);
+        };
+
+        function render() {
+            document.getElementById("navigations").innerHTML = h.navigations
+                .map(function (u) { return "<li><code></code></li>"; }).join("");
+            var items = document.querySelectorAll("#navigations code");
+            h.navigations.forEach(function (u, i) { items[i].textContent = u; });
+            document.getElementById("messages").textContent = h.alerts.concat(h.errors).join("\n");
+        }
+
+        document.getElementById("invoke").addEventListener("click", function () {
+            h.project = document.getElementById("project").value
+                ? { id: "project-1", name: document.getElementById("project").value } : undefined;
+            h.collectionUri = document.getElementById("collection").value;
+            var context = JSON.parse(document.getElementById("context").value || "{}");
+            window.__invoke(document.getElementById("action").value, context);
+        });
+        setInterval(render, 100);
+    </script>
+</body>
+</html>

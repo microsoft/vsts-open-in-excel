@@ -19,6 +19,15 @@ This project uses [GitHub Issues](https://github.com/microsoft/vsts-open-in-exce
 
 Support for this project is limited to the resources listed above.
 
+# Testing
+
+Tests run without Excel or Azure DevOps; the host is mocked and the `tfs://` URL the extension would hand to Excel is captured instead of launched.
+
+- `npm run test:unit` - Vitest unit tests for `src/app.ts` (URL generation, actions with a mocked SDK).
+- `npm run test:browser` - Playwright browser tests against a local harness page (not true end-to-end: the Azure DevOps host and Excel are faked). Needs a browser: run `npx playwright install chromium`, or set `PW_CHANNEL=msedge` (or `chrome`) to use an installed one.
+- `npm run harness` - builds the extension against the fake host and serves it at http://localhost:3100. Pick an action, edit the context JSON, click **Invoke**, and inspect the captured `tfs://` URL.
+- `npm test` - runs unit and browser tests.
+
 # Contributing
 
 We welcome contributions to the extension. If you would like to contribute, please fork the repository and create a pull request with your changes. Your contributions help enhance the functionality and usability of the extension for the entire community.
