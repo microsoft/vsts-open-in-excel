@@ -89,6 +89,18 @@ describe("actions", () => {
             "tfs://ExcelRequirements/OpenQuery?cn=https://dev.azure.com/contoso/&proj=My%20Project&qid=qid-1");
     });
 
+    it.each([
+        ["A & B", "A%20%26%20B"],
+        ["C# Team", "C%23%20Team"],
+        ["a+b", "a%2Bb"],
+    ])("openQueryAction fully encodes special characters in project name %j", async (name, encoded) => {
+        project = { id: "p1", name };
+        await openQueryAction.execute({ query: { id: "qid-1" } as any });
+        await flush();
+        expect(navigate).toHaveBeenCalledWith(
+            `tfs://ExcelRequirements/OpenQuery?cn=https://dev.azure.com/contoso/&proj=${encoded}&qid=qid-1`);
+    });
+
     it("openQueryAction alerts when the query is not saved", async () => {
         await openQueryAction.execute({});
         await flush();
