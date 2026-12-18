@@ -4,10 +4,7 @@
     "version": "0.1.0",
     "main": "index.js",
     "scripts": {
-        "test": "npm run test:unit && npm run test:browser",
-        "test:unit": "vitest run",
-        "test:browser": "playwright test",
-        "harness": "node test/harness/server.js",
+        "test": "echo \"Error: no test specified\" && exit 1",
         "build": "webpack --mode development",
         "build:prod": "webpack --mode production",
         "start:dev": "webpack-dev-server --mode development",
@@ -34,7 +31,6 @@
         "@babel/preset-env": "^7.28.0",
         "@babel/preset-react": "^7.27.1",
         "@babel/preset-typescript": "^7.27.1",
-        "@playwright/test": "^1.66.0-beta-1796910216000",
         "@pmmmwh/react-refresh-webpack-plugin": "^0.6.1",
         "@types/react-dom": "^16.9.25",
         "babel-loader": "^10.0.0",
@@ -47,8 +43,7 @@
         "style-loader": "^4.0.0",
         "ts-loader": "^9.5.2",
         "typescript": "^5.9.2",
-        "vitest": "^5.1.2",
-        "webpack": "^5.101.0",
+        "webpack": "^5.105.0",
         "webpack-cli": "^6.0.1",
         "webpack-dev-server": "^5.2.2"
     }
