@@ -3,6 +3,9 @@
     "private": true,
     "version": "0.1.0",
     "main": "index.js",
+    "engines": {
+        "node": ">=24"
+    },
     "scripts": {
         "test": "npm run test:unit && npm run test:browser",
         "test:unit": "vitest run",
