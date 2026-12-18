@@ -87,7 +87,7 @@ export var openQueryAction = {
             if(project) {
                 const locationService = await SDK.getService<ILocationService>(CommonServiceIds.LocationService);
                 const collectionUri = await locationService.getServiceLocation();
-                const url = generateUrl(SupportedActions.OpenQuery, collectionUri, encodeURI(project.name), qid);
+                const url = generateUrl(SupportedActions.OpenQuery, collectionUri, encodeURIComponent(project.name), qid);
                 openUrl(url);
             }
             else{
@@ -109,7 +109,7 @@ export var openQueryOnToolbarAction = {
                 if(project) {
                     const locationService = await SDK.getService<ILocationService>(CommonServiceIds.LocationService);
                     const collectionUri = await locationService.getServiceLocation();
-                    const url = generateUrl(SupportedActions.OpenQuery, collectionUri, encodeURI(project.name), qid);
+                    const url = generateUrl(SupportedActions.OpenQuery, collectionUri, encodeURIComponent(project.name), qid);
                     openUrl(url);
                 }
                 else{
@@ -134,7 +134,7 @@ export var openWorkItemsAction = {
         if(project) {
             const locationService = await SDK.getService<ILocationService>(CommonServiceIds.LocationService);
             const collectionUri = await locationService.getServiceLocation();
-            const url = generateUrl(SupportedActions.OpenItems, collectionUri, encodeURI(project.name), undefined, wids, columns);
+            const url = generateUrl(SupportedActions.OpenItems, collectionUri, encodeURIComponent(project.name), undefined, wids, columns);
             openUrl(url);
         }
         else{
