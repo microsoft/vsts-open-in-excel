@@ -21,6 +21,8 @@ Support for this project is limited to the resources listed above.
 
 # Testing
 
+Node.js 24 or later is required for development and testing.
+
 Tests run without Excel or Azure DevOps; the host is mocked and the `tfs://` URL the extension would hand to Excel is captured instead of launched.
 
 - `npm run test:unit` - Vitest unit tests for `src/app.ts` (URL generation, actions with a mocked SDK).

@@ -36,6 +36,9 @@ stages:
     pool:
       vmImage: ubuntu-latest
     steps:
+    - task: UseNode@1
+      inputs:
+        version: '24.x'
     - template: build.yml@pipeline-templates
     - template: package.yml@pipeline-templates
       parameters:
